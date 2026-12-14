@@ -70,7 +70,7 @@ library
       ScopedTypeVariables
   ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -fno-warn-partial-type-signatures -fno-warn-name-shadowing -fwarn-tabs -fwarn-unused-imports -fwarn-missing-signatures -fwarn-incomplete-patterns
   build-depends:
-      aeson >=1.4.1.0 && <2.3
+      aeson >=1.4.1.0 && <2.4
     , attoparsec-aeson >=2.1.0.0 && <2.3
     , base >=4.7 && <5
     , base64-bytestring

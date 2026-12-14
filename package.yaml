@@ -55,7 +55,7 @@ ghc-options:
 library:
   source-dirs: src
   dependencies:
-    - aeson >=1.4.1.0 && <2.3
+    - aeson >=1.4.1.0 && <2.4
     - attoparsec-aeson >=2.1.0.0 && <2.3
     - base64-bytestring
     - bytestring

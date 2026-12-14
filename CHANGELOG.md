@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog][chg] and this project adheres to
 [Haskell's Package Versioning Policy][pvp]
 
 ## Unreleased
+  - Allow aeson 2.3.
   - Breaking: `getNextData` (and `eventResponseToNextData`, in the unstable
     Internal module) return a `NextData` record instead of a 3-tuple.  Most
     users are not affected: this only matters if you call `getNextData`
