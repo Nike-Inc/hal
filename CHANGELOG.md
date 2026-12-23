@@ -41,6 +41,10 @@ The format is based on [Keep a Changelog][chg] and this project adheres to
     `Lambda-Runtime-Aws-Tenant-Id` header when the function uses tenant
     isolation mode.  This only breaks code that constructs a
     `LambdaContext` itself, and should not affect most users.
+  - Fix inverted error handling in `sendEventSuccess`: HTTP 413 responses
+    now log the error and continue instead of crashing the runtime, while
+    HTTP exceptions and other non-2xx responses crash instead of calling
+    `sendEventError`.
 
 ## `1.1` - 2023-12-18
 

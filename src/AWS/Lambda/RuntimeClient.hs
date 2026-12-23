@@ -140,7 +140,7 @@ getNextEvent (RuntimeClientConfig baseRuntimeRequest manager _) = do
     Right y -> return y
 
 sendEventSuccess :: ToJSON a => RuntimeClientConfig -> BS.ByteString -> Maybe BS.ByteString -> a -> IO ()
-sendEventSuccess rcc@(RuntimeClientConfig baseRuntimeRequest manager _) reqId invocationId json = do
+sendEventSuccess (RuntimeClientConfig baseRuntimeRequest manager staticContext) reqId invocationId json = do
   resOrEx <- runtimeClientRetryTry $ flip httpNoBody manager $ toEventSuccessRequest reqId invocationId json baseRuntimeRequest
 
   let resOrTypedMsg = case resOrEx of
@@ -160,10 +160,8 @@ sendEventSuccess rcc@(RuntimeClientConfig baseRuntimeRequest manager _) reqId in
             Right ()
 
   case resOrTypedMsg of
-    Left (Left msg) ->
-      -- If an exception occurs here, we want that to propogate
-      sendEventError rcc reqId invocationId msg
-    Left (Right msg) -> error msg
+    Left (Left msg) -> error msg
+    Left (Right msg) -> writeLogLine (logFormat staticContext) Error (decodeUtf8 reqId) msg
     Right () -> return ()
 
 sendEventError :: RuntimeClientConfig -> BS.ByteString -> Maybe BS.ByteString -> String -> IO ()
