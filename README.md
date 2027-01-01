@@ -32,7 +32,7 @@ Naive approaches lead to error rates well over 10%.
 
 ## Table of Contents
 
-  - [Supported Platforms / GHC Versions](#supported-platforms-ghc-versions)
+  - [Supported Platforms / GHC Versions](#supported-platforms--ghc-versions)
   - [Quick Start](#quick-start)
   - [Local Testing](#local-testing)
 
@@ -210,8 +210,8 @@ echo '{ "accountId": "byebye" }' | sam local invoke --region us-east-1
 [Docker]: https://www.docker.com/why-docker
 [aws-cli]: https://aws.amazon.com/cli/
 [CloudFormation]: https://aws.amazon.com/cloudformation/
-[aws-sam-cli]: https://github.com/awslabs/aws-sam-cli
-[Rust Runtime]: https://github.com/awslabs/aws-lambda-rust-runtime
+[aws-sam-cli]: https://github.com/aws/aws-sam-cli
+[Rust Runtime]: https://github.com/aws/aws-lambda-rust-runtime
 [lambda-env]: https://docs.aws.amazon.com/lambda/latest/dg/current-supported-versions.html
 [ci]: https://github.com/Nike-Inc/hal/actions
 [stackage]: https://www.stackage.org/
